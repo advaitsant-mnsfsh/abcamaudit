@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Scorer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Audit Scorer</h1>
+          <p class="subtitle">UI Change Analyzer (Diff + OCR + LLM)</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2 style="margin: 0 0 10px;">Analyze UI Change</h2>
+        <p class="subtitle" style="margin-top: 0;">
+          Upload baseline and altered screenshots, paste your parameter definition, then run analysis.
+        </p>
+
+        <form id="analyzeForm" class="form">
+          <div class="panel">
+            <label class="label" for="parameterInput">Parameter Definition</label>
+            <textarea
+              id="parameterInput"
+              class="input"
+              rows="8"
+              placeholder="Parameter name&#10;Questions&#10;Rubric/pointers&#10;..."
+              style="width: 100%;"
+              required
+            ></textarea>
+
+            <label class="label" for="baselineFile" style="margin-top: 10px;">Baseline Screenshot</label>
+            <input id="baselineFile" class="input" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" required />
+
+            <label class="label" for="alteredFile" style="margin-top: 10px;">Altered Screenshot</label>
+            <input id="alteredFile" class="input" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" required />
+
+            <label class="checkbox" style="margin-top: 10px; display: flex; gap: 8px; align-items: center;">
+              <input id="showDebug" type="checkbox" />
+              <span>Show debug</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="runBtn" class="btn primary" type="submit">Run Analysis</button>
+            <button id="exportBtn" class="btn" type="button" disabled>Export JSON</button>
+          </div>
+        </form>
+
+        <div id="status" class="status"></div>
+      </section>
+
+      <section id="results" class="card hidden">
+        <div class="resultsHeader">
+          <div>
+            <h2>Result</h2>
+            <div class="meta">
+              <span class="tag">Regions: <strong id="regionsCount">—</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>Visual Comparison</h3>
+          <div id="visual"></div>
+        </div>
+
+        <div class="block">
+          <h3>Evaluation</h3>
+          <div class="compareSummary" style="margin-top: 6px;">
+            <span class="tag">Relevant: <strong id="relevant">—</strong></span>
+            <span class="tag">Impact: <span id="impactLevel">—</span></span>
+          </div>
+          <p id="reason" class="reasoning" style="margin-top: 10px;"></p>
+          <div style="margin-top: 10px;">
+            <div class="label" style="margin-top: 0;">Matched Signals</div>
+            <div id="matches"></div>
+          </div>
+        </div>
+
+        <div id="debugBlock" class="block hidden">
+          <h3>Debug</h3>
+          <details class="block" style="margin-top: 10px;">
+            <summary>Evaluation spec</summary>
+            <pre id="specJson" class="pre"></pre>
+          </details>
+          <details class="block">
+            <summary>OCR text</summary>
+            <pre id="ocrText" class="pre"></pre>
+          </details>
+          <details class="block">
+            <summary>Raw JSON</summary>
+            <pre id="rawJson" class="pre"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

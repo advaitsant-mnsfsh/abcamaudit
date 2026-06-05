@@ -1,0 +1,94 @@
+{
+  "parameter": "checkout_experience",
+  "signals": {
+    "payment_methods": {
+      "keywords": [
+        "credit card",
+        "debit card",
+        "purchase order",
+        "payment method"
+      ],
+      "exclude_keywords": [],
+      "concept": "transaction_capability",
+      "description_added": "payment options clearly available",
+      "description_removed": "payment options not visible"
+    },
+    "order_summary": {
+      "keywords": [
+        "order summary",
+        "total amount",
+        "final price",
+        "price breakdown"
+      ],
+      "exclude_keywords": [],
+      "concept": "cost_clarity",
+      "description_added": "final cost clearly shown",
+      "description_removed": "final cost not clear"
+    },
+    "primary_cta": {
+      "keywords": [
+        "place order",
+        "complete purchase",
+        "pay now",
+        "confirm order"
+      ],
+      "exclude_keywords": [],
+      "concept": "completion_confidence",
+      "description_added": "clear action to finish purchase",
+      "description_removed": "no clear final action"
+    },
+    "checkout_steps": {
+      "keywords": [
+        "step indicator",
+        "checkout steps",
+        "progress steps",
+        "multi step"
+      ],
+      "exclude_keywords": [],
+      "concept": "process_transparency",
+      "description_added": "steps in process visible",
+      "description_removed": "process steps not shown"
+    },
+    "review_edit": {
+      "keywords": [
+        "review order",
+        "edit order",
+        "change items",
+        "modify details"
+      ],
+      "exclude_keywords": [],
+      "concept": "process_transparency",
+      "description_added": "can review and edit",
+      "description_removed": "cannot review or edit"
+    },
+    "terms_agreement": {
+      "keywords": [
+        "terms conditions",
+        "privacy policy",
+        "user agreement",
+        "accept terms"
+      ],
+      "exclude_keywords": [],
+      "concept": "trust_compliance",
+      "description_added": "terms clearly acknowledged",
+      "description_removed": "terms not visible"
+    }
+  },
+  "concepts": {
+    "transaction_capability": {
+      "impact": "high"
+    },
+    "cost_clarity": {
+      "impact": "high"
+    },
+    "completion_confidence": {
+      "impact": "high"
+    },
+    "process_transparency": {
+      "impact": "medium"
+    },
+    "trust_compliance": {
+      "impact": "medium"
+    }
+  }
+}
